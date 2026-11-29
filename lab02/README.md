@@ -18,12 +18,11 @@ npm start        # Part D — the daily report
 
 ## My own function (Part D)
 
-_Name of your function, what it returns, and which array methods it uses._
+cheapDrinks(menu, maxPrice) it return the menu line of avaliable drinks and cost sort from cheapest to most expensive.
 
 ## What I learned today
-
-_Write 2–3 sentences in your own words: when would you use map, filter, find and reduce?_
+map transforms every item and returns a new array of the same length,while filter keep only some item that pass the test, find returns the first single item that matches and reduce combines all items into one value like a total or a count.
 
 ## AI-use statement
 
-_Did you use an AI tool in this lab? If yes, which one and for what. If no, write "No AI tools used."_
+claude use it for explain some code and give a example code of task that i don't understand.

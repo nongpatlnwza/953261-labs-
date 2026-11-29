@@ -87,13 +87,17 @@ export function bestSeller(orders, menu) {
   // TODO
   const counts = orders
     .flatMap(order => order.items)
-    .reduce((acc, line) => {
-      acc[line.menuId] = (acc[line.menuId] || 0) + line.qty;
-      return acc;
-    }, {});
+    .reduce((acc, line) => ({
+      ...acc,
+      [line.menuId]: (acc[line.menuId] || 0) + line.qty,
+    }), {});
 
-  const [topId] = Object.entries(counts)
-    .reduce((best, entry) => (entry[1] > best[1] ? entry : best));
+  const entries = Object.entries(counts);
+  if (entries.length === 0) return undefined; // กันกรณีไม่มี order
+
+  const [topId] = entries.reduce((best, entry) =>
+    entry[1] > best[1] ? entry : best
+  );
 
   return findItem(menu, topId).name;
 }
@@ -102,9 +106,15 @@ export function bestSeller(orders, menu) {
 // { drink: ["Thai Iced Tea", ...], food: [...], dessert: [...] }
 export function namesByCategory(menu) {
   // TODO
-  return menu.reduce((groups, item) => {
-    groups[item.category] = groups[item.category] || [];
-    groups[item.category].push(item.name);
-    return groups;
-  }, {});
+  return menu.reduce((groups, item) => ({
+    ...groups,
+    [item.category]: [...(groups[item.category] || []), item.name],
+  }), {});
+}
+
+export function cheapDrinks(menu, maxPrice) {
+  return menu
+    .filter(item => item.category === "drink" && item.available && item.price <= maxPrice)
+    .sort((a, b) => a.price - b.price)
+    .map(menuLine);
 }
